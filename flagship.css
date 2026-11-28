@@ -2,7 +2,18 @@
    Ditimpakan di atas build v7.2: hanya mengubah tampilan, tidak mengubah fitur maupun data. */
 
 /* 1) Warna & bentuk dasar: netral bersih, satu aksen hijau, sudut lebih lembut */
-:root:not([data-theme=dark]) {
+@media (prefers-color-scheme: light) { :root:not([data-theme=dark]) {
+  --bg: #f5f5f2;
+  --surface: #ffffff;
+  --surface-2: #f1f1ed;
+  --line: #e6e6e0;
+  --ink: #101813;
+  --ink-2: #39433d;
+  --muted: #727a75;
+  --gold-soft: #f6efda;
+  --shadow: 0 1px 2px rgb(16 24 19 / 0.04), 0 12px 32px -20px rgb(16 24 19 / 0.18);
+} }
+:root[data-theme=light] {
   --bg: #f5f5f2;
   --surface: #ffffff;
   --surface-2: #f1f1ed;
