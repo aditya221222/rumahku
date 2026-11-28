@@ -1,0 +1,83 @@
+/* RUMAHKU — lapisan tampilan minimalis "flagship" (28 Nov 2026).
+   Ditimpakan di atas build v7.2: hanya mengubah tampilan, tidak mengubah fitur maupun data. */
+
+/* 1) Warna & bentuk dasar: netral bersih, satu aksen hijau, sudut lebih lembut */
+:root:not([data-theme=dark]) {
+  --bg: #f5f5f2;
+  --surface: #ffffff;
+  --surface-2: #f1f1ed;
+  --line: #e6e6e0;
+  --ink: #101813;
+  --ink-2: #39433d;
+  --muted: #727a75;
+  --gold-soft: #f6efda;
+  --shadow: 0 1px 2px rgb(16 24 19 / 0.04), 0 12px 32px -20px rgb(16 24 19 / 0.18);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg:#0b0f0d; --surface:#121815; --surface-2:#18201b; --line:#222b25; } }
+:root[data-theme=dark] { --bg:#0b0f0d; --surface:#121815; --surface-2:#18201b; --line:#222b25; }
+:root { --r: 18px; --f-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { background: var(--bg); -webkit-font-smoothing: antialiased; }
+.num, .sum-tile > b, .cs-wrap text { font-variant-numeric: tabular-nums; }
+
+/* 2) Menu samping terang & tenang (desktop) */
+@media (min-width: 1024px) {
+  .side { background: var(--surface); color: var(--ink); border-right: 1px solid var(--line); padding: 22px 12px; }
+  .brand b { font-family: var(--f-body); font-weight: 800; letter-spacing: 0.02em; font-size: 18px; color: var(--ink); }
+  .brand small { color: var(--muted); letter-spacing: 0.1em; }
+  .navlink { color: var(--muted); font-weight: 600; font-size: 14px; padding: 9px 12px; }
+  .navlink:hover { background: var(--surface-2); color: var(--ink); }
+  .navlink[aria-current=page] { background: var(--surface-2); color: var(--ink); box-shadow: none; font-weight: 700; }
+  .navlink[aria-current=page] .ic { color: var(--accent); }
+  .navsep { color: var(--muted); opacity: 1; }
+}
+
+/* 3) Bilah atas & bawah: kaca tipis */
+.topbar { background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom-color: transparent; box-shadow: 0 1px 0 var(--line); }
+.topbar h1 { font-family: var(--f-body); font-weight: 800; letter-spacing: -0.01em; }
+.bnav { background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); border-top-color: var(--line); }
+.bnav button[aria-current=page] { color: var(--ink); }
+.iconbtn { border-color: var(--line); background: var(--surface); }
+
+/* 4) Kartu: datar, garis rambut, tanpa hiasan */
+.card { border-color: var(--line); border-radius: var(--r); padding: 20px; box-shadow: none; }
+.card-h { margin-bottom: 14px; }
+.card-h h2, .h2 { font-family: var(--f-body); font-size: 15.5px; font-weight: 700; letter-spacing: -0.005em; }
+.link { font-weight: 650; font-size: 13px; color: var(--ink-2); }
+.link:hover { color: var(--accent-ink); }
+.seg { background: var(--surface-2); border-radius: 10px; }
+.seg button[aria-pressed=true], .seg button[aria-current=page], .seg button.on { box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
+.btn { border-radius: 12px; }
+.chip { border-radius: 999px; }
+.grid-main, .grid-3 { gap: 18px; }
+
+/* 5) Kartu sapaan: hijau tua polos, satu tombol utama */
+.hero-wrap { padding-top: 0; }
+.hx { background: linear-gradient(160deg, #0f3f27 0%, var(--navy) 55%, #0a321e 100%); border: 0; border-radius: 24px; box-shadow: 0 24px 48px -32px rgb(11 58 34 / 0.55); }
+.hx::after, .hx:after { display: none; }
+.hx-greet { font-family: var(--f-body); font-weight: 800; letter-spacing: -0.025em; }
+.hx-meta { opacity: 0.9; }
+.hx-actions { border-top-color: rgb(255 255 255 / 0.08); }
+.hx-btn { box-shadow: none !important; font-weight: 700; border-radius: 14px; }
+.hx-btn.in { background: #fff; color: var(--navy); }
+.hx-btn.in .hx-ic { background: rgb(11 58 34 / 0.08); color: var(--accent); }
+.hx-btn.out { background: rgb(255 255 255 / 0.08); color: var(--on-navy); border: 1px solid rgb(255 255 255 / 0.14); }
+.hx-btn.out .hx-ic { background: rgb(255 255 255 / 0.08); color: var(--gold); }
+.hx-mur { background: rgb(255 255 255 / 0.05); border-color: rgb(255 255 255 / 0.1); }
+.hx-agenda { background: rgb(0 0 0 / 0.12); border-top-color: rgb(255 255 255 / 0.06); }
+.hxa-item { background: rgb(255 255 255 / 0.04); border-color: rgb(255 255 255 / 0.07); }
+
+/* 6) Ticker berjalan disembunyikan: isinya sudah ada di kotak ringkasan */
+.ticker { display: none !important; }
+
+/* 7) Kotak ringkasan: angka besar, label kecil, satu garis pemisah */
+.sum4 { background: var(--line); border-color: var(--line); border-radius: var(--r); box-shadow: none; }
+.sum-tile { padding: 16px 18px; gap: 4px; background: var(--surface) !important; }
+.sum-tile > span { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+.sum-tile > b { font-family: var(--f-body); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.sum-tile small { color: var(--muted); }
+
+/* 8) Kalender & grafik lebih tenang */
+.cal-card .cal button[aria-current=date], .cal button.today { border-radius: 10px; }
+.legend-row { color: var(--muted); }
+.fab { box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--accent) 70%, transparent); }
+@media (min-width: 1024px) { .side hr, .side > div:last-child { border-color: var(--line) !important; } }
