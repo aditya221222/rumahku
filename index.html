@@ -10,22 +10,24 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="RUMAHKU" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" href="./icon-192.png" type="image/png" />
-    <link rel="apple-touch-icon" href="./icon-192.png" />
-    <link rel="preload" href="./logo.webp" as="image" />
+    <link rel="manifest" href="./manifest-v2.webmanifest" />
+    <link rel="icon" href="./icon-v2-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon-v2.png" />
+    <link rel="preload" href="./logo-v2.webp" as="image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://script.google.com" />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Amiri:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
     <script>
-      try { var t = localStorage.getItem('rk_theme'); if (t && t !== 'system') document.documentElement.setAttribute('data-theme', t) } catch (e) {}
+      // selalu tampilan terang (permintaan pengguna 28 Nov 2026)
+      try { localStorage.setItem('rk_theme', 'light') } catch (e) {}
+      document.documentElement.setAttribute('data-theme', 'light')
     </script>
     <script type="module" crossorigin src="./index-BslB7n8g.js"></script>
     <link rel="modulepreload" crossorigin href="./ui-DdUITKwJ.js">
     <link rel="stylesheet" crossorigin href="./index-CbVTyVzb.css">
-    <link rel="stylesheet" href="./tema-v7.css">
-    <script src="./tema-v6.js" defer></script>
+    <link rel="stylesheet" href="./tema-v8.css">
+    <script src="./tema-v8.js" defer></script>
   </head>
   <body>
     <div id="root"></div>

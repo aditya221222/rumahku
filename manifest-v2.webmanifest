@@ -1,0 +1,16 @@
+{
+  "name": "RUMAHKU — Our Life, Our Plans, Our Future",
+  "short_name": "RUMAHKU",
+  "description": "Pusat pengelolaan kehidupan keluarga: keuangan, rencana, tabungan, sedekah, dan kalender.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0064d2",
+  "theme_color": "#0064d2",
+  "lang": "id",
+  "icons": [
+    { "src": "icon-v2-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-v2-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-v2-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
